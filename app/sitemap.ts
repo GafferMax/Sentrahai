@@ -2,6 +2,7 @@
 import type { MetadataRoute } from 'next'
 
 import { articles } from './insights/data'
+import { RESEARCH_PUBLICATIONS } from '@/lib/research/data'
 import { DISEASES, getDiseaseSlug } from '@/components/sentrapedia/data'
 
 const SITE_LAST_MODIFIED = new Date('2026-12-07')
@@ -14,6 +15,14 @@ const latestArticleDate = articles.reduce(
     return articleDate > latest ? articleDate : latest
   },
   new Date(articles[0]?.date ?? SITE_LAST_MODIFIED)
+)
+
+const latestResearchDate = RESEARCH_PUBLICATIONS.reduce(
+  (latest, pub) => {
+    const pubDate = new Date(pub.onlineDate)
+    return pubDate > latest ? pubDate : latest
+  },
+  new Date(RESEARCH_PUBLICATIONS[0]?.onlineDate ?? SITE_LAST_MODIFIED)
 )
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -35,6 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: latestArticleDate,
       changeFrequency: 'weekly',
       priority: 0.8,
+    },
+    {
+      url: 'https://sentrahai.com/research',
+      lastModified: latestResearchDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
     {
       url: 'https://sentrahai.com/sentrapedia',
@@ -66,6 +81,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.3,
     },
+    ...RESEARCH_PUBLICATIONS.map((pub) => ({
+      url: `https://sentrahai.com/research/${pub.slug}`,
+      lastModified: new Date(pub.publicationDate),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
     ...DISEASES.map((disease) => ({
       url: `https://sentrahai.com/sentrapedia/${getDiseaseSlug(disease)}`,
       lastModified: SITE_LAST_MODIFIED,

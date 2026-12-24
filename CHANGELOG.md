@@ -8,6 +8,12 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Added — Sentra Research Repository (2026-12-24)
+
+- **Research Directory & Publication Pages (`/research`, `/research/[slug]`)**: Implemented server-rendered, open-access scholarly repository using the Sentra Design System for 3 verified Zenodo publications by Ferdi Iskandar (ORCID `0009-0003-3788-1307`): `10.5281/zenodo.20646120` (Working paper), `10.5281/zenodo.20604965` (Preprint), and `10.5281/zenodo.20589509` (Preprint).
+- **Google Scholar Inclusion Readiness**: Added Highwire Press `citation_*` meta tags (`citation_title`, `citation_author`, `citation_author_orcid`, `citation_publication_date`, `citation_online_date`, `citation_doi`, `citation_pdf_url`, `citation_abstract_html_url`, `citation_keywords`, and technical report tags for the working paper), `ScholarlyArticle` / `CollectionPage` JSON-LD, plain HTML `Abstract` and `References` `<ol>` sections, APA/Vancouver/BibTeX citation export, and verbatim open-access PDFs hosted under `public/research/<slug>.pdf` with MD5/SHA-256 checksum verification.
+- **Discovery & Tests**: Updated `Navbar`, `SentraKineticNav`, `Footer`, `app/not-found.tsx`, `app/sitemap.ts`, `public/llms.txt`, `public/llms-full.txt`, `app/seo.test.mjs`, `app/research/research.test.mjs`, and `e2e/smoke.spec.ts`.
+
 ### Documentation & Repository Hygiene (2026-12-07)
 
 - **Pre-push cleanup**: Removed stale regenerated build/test caches (`.next/`, `test-results/`, `tsconfig.tsbuildinfo`, `next-env.d.ts`), unreferenced binary `public/images/sentraverse.png`, obsolete Node 22 `npm ci` script `scripts/setup.sh`, historical `docs/superpowers/`, and 8 superseded flat documentation stubs after consolidating verified facts.

@@ -19,6 +19,7 @@ const navLinks = [
   { name: 'Story', href: siteLinks.story },
   { name: 'Asisten Medis', href: siteLinks.asistenMedis },
   { name: 'Insights', href: siteLinks.insights },
+  { name: 'Research', href: siteLinks.research },
   { name: 'Sentrapedia', href: siteLinks.sentrapedia },
   { name: 'Ekosistem', href: siteLinks.ekosistem },
   { name: 'SentraWiki', href: siteLinks.sentrawiki },

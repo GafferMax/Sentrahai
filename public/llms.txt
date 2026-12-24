@@ -17,13 +17,14 @@ Founder, CEO & Clinical Steward: dr. Ferdi Iskandar, S.H., M.Kn., CMDC, CLM (lic
 - [Ekosistem Produk](https://sentrahai.com/ekosistem): Directory of Sentra modular clinical products (AADI, Audrey, Intelligence Dashboard, Sentra Assist, Telemedicine, Med-Cognitive, ReferraLink, MELLY, Melinda Dashboard, Melinda Shield, POGS, CDOS, TRIAGE, PREDICTION) and monorepo applications.
 - [SentraWiki](https://sentrahai.com/sentrawiki): Technical architecture documentation for Abyss Monorepo, Crown Jewel engines, AGENTS.md governance, Zero PHI posture, and regulatory alignment.
 - [Sentra Insights](https://sentrahai.com/insights): Original essays and clinical trajectory hypotheses authored by dr. Ferdi Iskandar.
+- [Sentra Research Repository](https://sentrahai.com/research): Open-access scholarly preprints and working papers by Ferdi Iskandar (ORCID 0009-0003-3788-1307) with verified Zenodo DOIs, full-text PDFs, and Google Scholar citation metadata.
 - [Privacy Policy](https://sentrahai.com/privacy): Data protection policy, Zero PHI in Logs commitment, and 10-year immutable audit trail governance.
 - [Terms of Service](https://sentrahai.com/terms): Usage scope for licensed healthcare providers and non-medical-device CDSS boundaries.
 
 ## Extended Reference and Discovery
 
 - [Full Knowledge Reference](https://sentrahai.com/llms-full.txt): Complete Markdown reference including all 14 Sentrapedia domains, 14 modular ecosystem products, and all 12 FAQ Q&As.
-- [XML Sitemap](https://sentrahai.com/sitemap.xml): Canonical XML index of all 152 public routes on sentrahai.com, including all 144 static Sentrapedia topic pages.
+- [XML Sitemap](https://sentrahai.com/sitemap.xml): Canonical XML index of all 156 public routes on sentrahai.com, including the Sentra Research Repository and all 144 static Sentrapedia topic pages.
 - [Sample Sentrapedia Condition Page](https://sentrahai.com/sentrapedia/common-cold-pilek-biasa): Example static clinical reference page (Common Cold, ICD-10 J00) with MedicalCondition JSON-LD.
 
 ## Founder Profiles

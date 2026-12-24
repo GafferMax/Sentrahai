@@ -81,6 +81,7 @@ test('public/llms.txt and public/llms-full.txt exist and satisfy formatting and 
     'https://sentrahai.com/ekosistem',
     'https://sentrahai.com/sentrawiki',
     'https://sentrahai.com/insights',
+    'https://sentrahai.com/research',
     'https://sentrahai.com/privacy',
     'https://sentrahai.com/terms',
   ]
@@ -172,6 +173,8 @@ test('lib/seo.ts exports exact symbols and enforces clean #founder / #organizati
     'buildEkosistemJsonLd',
     'buildInsightsJsonLd',
     'buildDiseaseJsonLd',
+    'buildResearchDirectoryJsonLd',
+    'buildScholarlyArticleJsonLd',
     'slugifyDiseaseName',
   ].sort()
 
@@ -247,6 +250,46 @@ test('lib/seo.ts exports exact symbols and enforces clean #founder / #organizati
     },
   ])
   assert.ok(insightsGraph['@graph'].some((n) => n['@type'] === 'ItemList'))
+
+  const researchDirGraph = seoMod.buildResearchDirectoryJsonLd([
+    {
+      title: 'Sample Preprint',
+      abstractText: 'Sample abstract text.',
+      publicationDate: '2026-06-09',
+      doi: '10.5281/zenodo.20604965',
+      doiUrl: 'https://doi.org/10.5281/zenodo.20604965',
+      canonicalPath: '/research/sample-preprint',
+      pdfUrl: 'https://sentrahai.com/research/sample-preprint.pdf',
+      licenseUrl: 'https://www.apache.org/licenses/LICENSE-2.0',
+      resourceType: 'Preprint',
+      keywords: ['Clinical Trajectory'],
+    },
+  ])
+  assert.ok(researchDirGraph['@graph'].some((n) => n['@type'] === 'CollectionPage'))
+  assert.ok(researchDirGraph['@graph'].some((n) => n['@type'] === 'ItemList'))
+
+  const scholarlyGraph = seoMod.buildScholarlyArticleJsonLd({
+    title: 'Sample Preprint',
+    abstractText: 'Sample abstract text.',
+    publicationDate: '2026-06-09',
+    onlineDate: '2026-12-24',
+    doi: '10.5281/zenodo.20604965',
+    doiUrl: 'https://doi.org/10.5281/zenodo.20604965',
+    zenodoRecordId: '20604965',
+    zenodoUrl: 'https://zenodo.org/records/20604965',
+    canonicalPath: '/research/sample-preprint',
+    pdfUrl: 'https://sentrahai.com/research/sample-preprint.pdf',
+    pdfSizeBytes: 186881,
+    pdfSha256: '650d364d0ef21658cbf21884fac1477267c5d24432c45c2f3ba738bd089155f1',
+    pdfPageCount: 18,
+    licenseUrl: 'https://www.apache.org/licenses/LICENSE-2.0',
+    resourceType: 'Preprint',
+    language: 'en',
+    keywords: ['Clinical Trajectory'],
+    references: ['Example reference.'],
+  })
+  assert.ok(scholarlyGraph['@graph'].some((n) => n['@type'] === 'ScholarlyArticle'))
+  assert.ok(scholarlyGraph['@graph'].some((n) => n['@type'] === 'BreadcrumbList'))
 })
 
 test('app/not-found.tsx exists and contains primary recovery links', () => {

@@ -169,6 +169,7 @@ Ya. Sentra dikembangkan mengikuti prinsip kepatuhan dan tata kelola data kesehat
 - Ekosistem: https://sentrahai.com/ekosistem
 - SentraWiki: https://sentrahai.com/sentrawiki
 - Insights: https://sentrahai.com/insights
+- Research Repository: https://sentrahai.com/research
 - Privacy Policy: https://sentrahai.com/privacy
 - Terms of Service: https://sentrahai.com/terms
 - Compact LLM Index: https://sentrahai.com/llms.txt
@@ -183,3 +184,13 @@ Ya. Sentra dikembangkan mengikuti prinsip kepatuhan dan tata kelola data kesehat
 - GitHub: https://github.com/sentraai and https://github.com/gaffercode/Sentrahai
 - X: https://x.com/sentraai
 - Instagram: https://instagram.com/sentraai
+
+---
+
+## 9. Sentra Research Repository (Open-Access Preprints & Working Papers)
+
+Published at https://sentrahai.com/research with Google Scholar Highwire Press citation meta tags, ScholarlyArticle JSON-LD, verified Zenodo DOIs, and verbatim open-access PDFs. Author: Ferdi Iskandar (ORCID https://orcid.org/0009-0003-3788-1307).
+
+1. **The Adaptive Engram Migration Hypothesis: Possession Trance as a Culturally Scripted Dissociative Cascade in Neuro-Cultural Stress Responses** (Working paper, 2026-06-11, CC-BY-4.0) — DOI: https://doi.org/10.5281/zenodo.20646120 — Page: https://sentrahai.com/research/adaptive-engram-migration-possession-trance — PDF: https://sentrahai.com/research/adaptive-engram-migration-possession-trance.pdf
+2. **A Mechanistic Framework for the Clinical Trajectory System in the Context of Indonesian Healthcare Delivery** (Preprint, 2026-06-09, Apache-2.0) — DOI: https://doi.org/10.5281/zenodo.20604965 — Page: https://sentrahai.com/research/clinical-trajectory-system-indonesian-healthcare — PDF: https://sentrahai.com/research/clinical-trajectory-system-indonesian-healthcare.pdf
+3. **Adaptive Engram Migration as a Trigger for Transient Auditory Hallucinations in the Aging Brain: A Proposed Mechanistic Hypothesis** (Preprint, 2026-06-08, CC-BY-4.0) — DOI: https://doi.org/10.5281/zenodo.20589509 — Page: https://sentrahai.com/research/adaptive-engram-migration-auditory-hallucinations — PDF: https://sentrahai.com/research/adaptive-engram-migration-auditory-hallucinations.pdf
