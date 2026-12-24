@@ -21,6 +21,7 @@ const menuItems = [
   { label: 'Our Story', href: '/story' },
   { label: 'Asisten Medis', href: 'https://sentrahai.com/asisten-medis' },
   { label: 'Insights', href: '/insights' },
+  { label: 'Research', href: '/research' },
   { label: 'Sentrapedia', href: '/sentrapedia' },
   { label: 'Ekosistem', href: '/ekosistem' },
   { label: 'SentraWiki', href: '/sentrawiki' },

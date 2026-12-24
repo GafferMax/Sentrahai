@@ -82,6 +82,7 @@ The landing route `/` renders `<ScrollTriggerSync />` followed by **16 top-level
 
 - `/story`: [app/story/page.tsx](../../app/story/page.tsx) (+ `layout.tsx`, `opengraph-image.tsx`)
 - `/insights`: [app/insights/page.tsx](../../app/insights/page.tsx) + `/insights/[slug]` ([app/insights/[slug]/page.tsx](../../app/insights/[slug]/page.tsx))
+- `/research`: [app/research/page.tsx](../../app/research/page.tsx) + `/research/[slug]` ([app/research/[slug]/page.tsx](../../app/research/[slug]/page.tsx)) + verbatim open-access PDFs under `public/research/*.pdf` (`opengraph-image.tsx`)
 - `/sentrapedia`: [app/sentrapedia/page.tsx](../../app/sentrapedia/page.tsx) (+ `IntroMotionSplash`, `SentraAgentNodeGraph`)
 - `/ekosistem`: [app/ekosistem/page.tsx](../../app/ekosistem/page.tsx)
 - `/sentrawiki`: [app/sentrawiki/page.tsx](../../app/sentrawiki/page.tsx) (+ `EngineCard`, `EngineGraph`, `LibraryGrid`)

@@ -5,6 +5,7 @@ export const siteLinks = {
   contact: '#contact',
   asistenMedis: '/asisten-medis',
   insights: '/insights',
+  research: '/research',
   sentrapedia: '/sentrapedia',
   ekosistem: '/ekosistem',
   sentrawiki: '/sentrawiki',

@@ -55,8 +55,8 @@
     "data_persistence": {
       "state": "documented",
       "document": "docs/data/DATA.md",
-      "evidence": ["app/insights/data.ts", "components/sentrapedia/diseases-data.ts", "components/sentrasim/types.ts", "components/intro-motion-splash.tsx"],
-      "rationale": "Documented zero-database/zero-PHI posture, all typed TypeScript static data modules, synthetic demo datasets, and sessionStorage intro flag."
+      "evidence": ["app/insights/data.ts", "lib/research/data.ts", "components/sentrapedia/diseases-data.ts", "components/sentrasim/types.ts", "components/intro-motion-splash.tsx"],
+      "rationale": "Documented zero-database/zero-PHI posture, all typed TypeScript static data modules including lib/research/data.ts, synthetic demo datasets, and sessionStorage intro flag."
     },
     "deployment": {
       "state": "documented",
@@ -111,8 +111,8 @@
     "product_scope": {
       "state": "documented",
       "document": "docs/product/PRODUCT_SCOPE.md",
-      "evidence": ["app/page.tsx", "app/sentrapedia/page.tsx", "app/ekosistem/page.tsx", "app/sentrawiki/page.tsx"],
-      "rationale": "Defines public visitor/clinician/operator roles, all 8 App Router pages, 4 API routes, non-scope (no EHR/DB/neural journey), and known gaps."
+      "evidence": ["app/page.tsx", "app/research/page.tsx", "app/sentrapedia/page.tsx", "app/ekosistem/page.tsx", "app/sentrawiki/page.tsx"],
+      "rationale": "Defines public visitor/clinician/operator roles, all App Router pages including /research and /research/[slug], 4 API routes, non-scope (no EHR/DB/neural journey), and known gaps."
     },
     "system_architecture": {
       "state": "documented",
@@ -177,8 +177,8 @@
     "data_model": {
       "state": "documented",
       "document": "docs/data/DATA.md",
-      "evidence": ["app/insights/data.ts", "components/sentrapedia/diseases-data.ts", "components/sentrasim/types.ts", "components/clinical-trajectory/data.ts"],
-      "rationale": "Applies because the site serves structured clinical/editorial TypeScript models (144 diseases, 5 essays, simulation types) and browser sessionStorage."
+      "evidence": ["app/insights/data.ts", "lib/research/data.ts", "components/sentrapedia/diseases-data.ts", "components/sentrasim/types.ts", "components/clinical-trajectory/data.ts"],
+      "rationale": "Applies because the site serves structured clinical/editorial/scholarly TypeScript models (144 diseases, 5 essays, 3 Zenodo research publications, simulation types) and browser sessionStorage."
     },
     "deployment_release": {
       "state": "documented",

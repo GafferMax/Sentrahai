@@ -33,6 +33,11 @@ const RECOVERY_LINKS = [
     label: 'Insights',
     description: 'Publikasi ilmiah dan hipotesis trajektori klinis oleh dr. Ferdi Iskandar.',
   },
+  {
+    href: '/research',
+    label: 'Research Repository',
+    description: 'Arsip preprint dan working paper akses terbuka dengan DOI Zenodo dan PDF lengkap.',
+  },
 ] as const
 
 export default function NotFound() {

@@ -151,6 +151,11 @@ export function buildOrganizationGraph() {
         alternateName: 'Dr. Ferdi Iskandar, S.H., M.Kn., CMDC, CLM',
         honorificPrefix: 'dr.',
         jobTitle: 'Founder, CEO & Clinical Steward',
+        identifier: {
+          '@type': 'PropertyValue',
+          propertyID: 'ORCID',
+          value: '0009-0003-3788-1307',
+        },
         description:
           'Licensed physician with 15+ years of clinical experience. Former hospital CEO for 10+ years. Civil law expert specializing in medical malpractice analysis.',
         url: 'https://ferdiiskandar.com',
@@ -521,6 +526,172 @@ export function buildDiseaseJsonLd(input: {
         { name: 'Beranda', path: '/' },
         { name: 'Sentrapedia', path: '/sentrapedia' },
         { name: input.disease.nama, path },
+      ]),
+    ],
+  }
+}
+
+export function buildResearchDirectoryJsonLd(
+  publications: ReadonlyArray<{
+    title: string
+    abstractText: string
+    publicationDate: string
+    doi: string
+    doiUrl: string
+    canonicalPath: string
+    pdfUrl: string
+    licenseUrl: string
+    resourceType: string
+    keywords: string[]
+  }>
+) {
+  const url = toAbsoluteUrl('/research')
+  const listId = `${url}#itemlist`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: 'Sentra Research Repository — Open-Access Preprints & Working Papers',
+        description:
+          'Open-access scholarly preprints and working papers by Ferdi Iskandar (ORCID 0009-0003-3788-1307) with verified Zenodo DOIs, full-text PDFs, and Google Scholar citation metadata.',
+        inLanguage: 'en',
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORG_ID },
+        about: { '@id': FOUNDER_ID },
+        mainEntity: { '@id': listId },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': listId,
+        name: 'Sentra Research Publications',
+        numberOfItems: publications.length,
+        itemListElement: publications.map((pub, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'ScholarlyArticle',
+            headline: pub.title,
+            name: pub.title,
+            abstract: pub.abstractText,
+            datePublished: pub.publicationDate,
+            url: toAbsoluteUrl(pub.canonicalPath),
+            sameAs: pub.doiUrl,
+            identifier: {
+              '@type': 'PropertyValue',
+              propertyID: 'DOI',
+              value: pub.doi,
+            },
+            isAccessibleForFree: true,
+            license: pub.licenseUrl,
+            creativeWorkStatus: pub.resourceType,
+            keywords: pub.keywords,
+            author: { '@id': FOUNDER_ID },
+            publisher: { '@id': ORG_ID },
+            encoding: {
+              '@type': 'MediaObject',
+              encodingFormat: 'application/pdf',
+              contentUrl: pub.pdfUrl,
+            },
+          },
+        })),
+      },
+      buildBreadcrumbListNode([
+        { name: 'Beranda', path: '/' },
+        { name: 'Research', path: '/research' },
+      ]),
+    ],
+  }
+}
+
+export function buildScholarlyArticleJsonLd(pub: {
+  title: string
+  abstractText: string
+  publicationDate: string
+  onlineDate: string
+  doi: string
+  doiUrl: string
+  zenodoRecordId: string
+  zenodoUrl: string
+  canonicalPath: string
+  pdfUrl: string
+  pdfSizeBytes: number
+  pdfSha256: string
+  pdfPageCount: number
+  licenseUrl: string
+  resourceType: string
+  language: string
+  keywords: string[]
+  references: string[]
+}) {
+  const url = toAbsoluteUrl(pub.canonicalPath)
+  const repositoryUrl = toAbsoluteUrl('/research')
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: `${pub.title} — Sentra Research Repository`,
+        description: pub.abstractText.slice(0, 300),
+        inLanguage: pub.language,
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORG_ID },
+        mainEntity: { '@id': `${url}#article` },
+      },
+      {
+        '@type': 'ScholarlyArticle',
+        '@id': `${url}#article`,
+        headline: pub.title,
+        name: pub.title,
+        abstract: pub.abstractText,
+        author: { '@id': FOUNDER_ID },
+        publisher: { '@id': ORG_ID },
+        datePublished: pub.publicationDate,
+        dateModified: pub.onlineDate,
+        inLanguage: pub.language,
+        isAccessibleForFree: true,
+        license: pub.licenseUrl,
+        creativeWorkStatus: pub.resourceType,
+        identifier: [
+          {
+            '@type': 'PropertyValue',
+            propertyID: 'DOI',
+            value: pub.doi,
+          },
+          {
+            '@type': 'PropertyValue',
+            propertyID: 'Zenodo',
+            value: pub.zenodoRecordId,
+          },
+        ],
+        sameAs: [pub.doiUrl, pub.zenodoUrl],
+        url,
+        mainEntityOfPage: { '@id': `${url}#webpage` },
+        isPartOf: {
+          '@type': 'CollectionPage',
+          '@id': `${repositoryUrl}#webpage`,
+          name: 'Sentra Research Repository',
+          url: repositoryUrl,
+        },
+        keywords: pub.keywords,
+        numberOfPages: pub.pdfPageCount,
+        encoding: {
+          '@type': 'MediaObject',
+          encodingFormat: 'application/pdf',
+          contentUrl: pub.pdfUrl,
+          contentSize: `${pub.pdfSizeBytes} B`,
+          sha256: pub.pdfSha256,
+        },
+        citation: pub.references,
+      },
+      buildBreadcrumbListNode([
+        { name: 'Beranda', path: '/' },
+        { name: 'Research', path: '/research' },
+        { name: pub.title, path: pub.canonicalPath },
       ]),
     ],
   }

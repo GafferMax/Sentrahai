@@ -198,6 +198,10 @@ export default function Footer() {
               Part of RSIA Melinda DHAI
             </Link>
             <span aria-hidden="true">·</span>
+            <Link href={siteLinks.research} className="hover:underline">
+              Research
+            </Link>
+            <span aria-hidden="true">·</span>
             <Link href={siteLinks.privacy} className="hover:underline">
               Privacy Policy
             </Link>
