@@ -11,6 +11,9 @@ on:
     # Mingguan, Senin 08:00 UTC
     - cron: '0 8 * * 1'
 
+permissions:
+  contents: read
+
 jobs:
   audit:
     name: Dependency Audit
