@@ -20,7 +20,7 @@ _Architected and built by dr. Ferdi Iskandar (the Gaffer) — Sentra Healthcare 
 ## Open Engineering & Governance Backlog
 
 ### Security & API Hardening
-- [ ] Add authentication, input schema validation, rate limiting, and error sanitization to `POST /api/sentra-assist`, or switch runtime from deprecated `edge` to `nodejs`
+- [ ] Before `POST /api/sentra-assist` answers again: sign-in, a per-account limit, a daily budget, input validation and error sanitization
 - [ ] Decide with Chief whether `/api/agent-query` referenced in `/sentrapedia` modal should be implemented or replaced with existing routes
 - [ ] Migrate CSP in [next.config.mjs](./next.config.mjs) toward nonce-based `script-src` to remove `'unsafe-inline'` and `'unsafe-eval'`
 - [ ] Reconcile [package.json](./package.json) `"license": "ISC"` with Proprietary [LICENSE](./LICENSE)

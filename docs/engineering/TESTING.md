@@ -41,7 +41,7 @@ Playwright E2E (`test:e2e`) is intentionally excluded from GitHub CI and kept lo
 
 The following areas currently have **no automated test coverage** in this repository:
 
-1. **API runtime behavior**: No behavioral HTTP tests for `POST /api/medical-knowledge` (`503` payload), `POST /api/sentra-assist` (validation, missing `GEMINI_API_KEY`, upstream errors), `POST /api/melinda/chat`, or `POST /api/melinda/ocr`.
+1. **API runtime behavior**: No behavioral HTTP tests for `POST /api/medical-knowledge` (`503` payload), `POST /api/melinda/chat`, or `POST /api/melinda/ocr`.
 2. **Secondary routes in E2E**: [e2e/smoke.spec.ts](../../e2e/smoke.spec.ts) does not visit `/sentrapedia`, `/ekosistem`, `/sentrawiki`, `/insights/[slug]`, `/sitemap.xml`, or `/robots.txt`.
 3. **Interactive simulation & GSAP scroll tests**: No automated browser assertions verify `SentraSim` branch transitions, `ClinicalSuite` tab switching, `IntroMotionSplash` `sessionStorage` behavior, or GSAP ScrollTrigger pinning across viewports.
 4. **Accessibility & visual regression**: No automated axe/a11y checks or screenshot diffs exist.

@@ -51,7 +51,7 @@ Sentraverse is the public marketing website, clinical-AI product showcase, and o
 | Interface | Source | Current State |
 |---|---|---|
 | `POST /api/medical-knowledge` | [app/api/medical-knowledge/route.ts](../../app/api/medical-knowledge/route.ts) | **Disabled** (`503`, `status: 'DISABLED'`) during Google exit |
-| `POST /api/sentra-assist` | [app/api/sentra-assist/route.ts](../../app/api/sentra-assist/route.ts) | **Implemented (Edge)** Gemini proxy requiring `GEMINI_API_KEY`; not wired into current frontend pages |
+| `POST /api/sentra-assist` | [app/api/sentra-assist/route.ts](../../app/api/sentra-assist/route.ts) | **Disabled** (`503`); not wired into current frontend pages |
 | `POST /api/melinda/chat` | [app/api/melinda/chat/route.ts](../../app/api/melinda/chat/route.ts) | **Demo/Mock** keyword-matching schedule responder for RSIA Melinda Kediri |
 | `POST /api/melinda/ocr` | [app/api/melinda/ocr/route.ts](../../app/api/melinda/ocr/route.ts) | **Demo/Mock** synthetic KTP OCR JSON responder (`PASIEN MELINDA DEMO`) |
 | `/asisten-medis/*` & `/dashboard/*` | [next.config.mjs](../../next.config.mjs) | Reverse-proxy `rewrites()` to upstream `SENTRA_ASSISTVERSE_URL` and optional `SENTRA_DASHBOARD_URL` |

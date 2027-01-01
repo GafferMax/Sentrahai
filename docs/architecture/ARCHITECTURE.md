@@ -15,7 +15,7 @@ flowchart TB
   EDGE["NEXT.JS APP ROUTER + OWASP HEADERS"]
   PAGES["STATIC & SSG PAGES\n/, /story, /insights, /sentrapedia, /ekosistem, /sentrawiki, /privacy, /terms"]
   DATA["TYPED STATIC DATA MODULES\ninsights, sentrapedia, sentrasim, ekosistem, sentrawiki"]
-  APIS["APP/API ROUTE HANDLERS\n/api/medical-knowledge (503)\n/api/sentra-assist (Edge)\n/api/melinda/chat & ocr (Demo)"]
+  APIS["APP/API ROUTE HANDLERS\n/api/medical-knowledge (503)\n/api/sentra-assist (503)\n/api/melinda/chat & ocr (Demo)"]
   PROXY["REWRITES IN next.config.mjs\n/asisten-medis/* & /dashboard/*"]
   EXT["UPSTREAM SERVICES\nGemini API | Assistverse | Sentra Dashboard | Medium"]
 
@@ -24,7 +24,7 @@ flowchart TB
   EDGE --> APIS
   EDGE --> PROXY
   DATA --> PAGES
-  APIS -. GEMINI_API_KEY .-> EXT
+  APIS -. none since 2026-12-30 .-> EXT
   PROXY -. SENTRA_ASSISTVERSE_URL / SENTRA_DASHBOARD_URL .-> EXT
 
   classDef authority fill:#0D1117,stroke:#F59E0B,color:#ffffff,stroke-width:2px;
@@ -106,7 +106,7 @@ The landing route `/` renders `<ScrollTriggerSync />` followed by **16 top-level
    - `/asisten-medis` and `/asisten-medis/:path*` proxy to `SENTRA_ASSISTVERSE_URL` (default `https://site-assist-seven.vercel.app`).
    - `/dashboard` and `/dashboard/:path*` proxy to `SENTRA_DASHBOARD_URL` only when that variable is set.
    - WebSocket/Socket.IO upgrades are not proxied by Next.js `rewrites()`.
-3. **Next.js-to-External AI (`POST /api/sentra-assist`)**: Edge runtime route reading `process.env.GEMINI_API_KEY` server-side; must never expose `GEMINI_API_KEY` to client bundles (enforced by [scripts/deploy-dry-run.mjs](../../scripts/deploy-dry-run.mjs)).
+3. **Next.js-to-External AI**: None. `POST /api/sentra-assist` is disabled since 2026-12-30; `GEMINI_API_KEY` must still never reach client bundles (enforced by [scripts/deploy-dry-run.mjs](../../scripts/deploy-dry-run.mjs)).
 
 ---
 

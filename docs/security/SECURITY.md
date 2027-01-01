@@ -11,7 +11,7 @@
 | Protected Health Information (PHI) / real patient records | **No** | Zero real patient records exist in code or static modules; all interactive clinical cases (`SentraSim`, `Audrey`, `ClinicalTrajectory`, `ClinicalPrognosis`) and `/api/melinda/ocr` responses are synthetic demo data. |
 | User accounts / credentials / sessions | **No** | No authentication system, database, or session cookie is implemented in Sentraverse. |
 | Ephemeral browser state | **Yes (minimal)** | `IntroMotionSplash` ([components/intro-motion-splash.tsx](../../components/intro-motion-splash.tsx)) stores `'true'` under `sessionStorage` key `sentrapedia_intro_seen` locally in the browser. |
-| Secrets (`GEMINI_API_KEY`) | **Server-side env only** | Read exclusively in Edge route [app/api/sentra-assist/route.ts](../../app/api/sentra-assist/route.ts); never embedded in client code or `NEXT_PUBLIC_*`. |
+| Secrets (`GEMINI_API_KEY`) | **Server-side env only** | Read by no route since 2026-12-30; never embedded in client code or `NEXT_PUBLIC_*`. |
 | Waiting list email input | **Local `mailto:` only** | [components/Footer.tsx](../../components/Footer.tsx) builds a client-side `mailto:drferdiiskandar@sentrahai.com` URL and does not transmit email addresses to any Sentraverse backend endpoint. |
 
 ---
@@ -46,7 +46,7 @@
 | Endpoint | Auth | Rate Limit | Input Validation | Observed Risks / Mitigations |
 |---|---|---|---|---|
 | `POST /api/medical-knowledge` | N/A | N/A | N/A | Intentionally disabled (`503 DISABLED`); minimal surface |
-| `POST /api/sentra-assist` | **None** | **None** | **None** (casts JSON body directly) | **Risk:** When `GEMINI_API_KEY` is configured, unauthenticated callers can invoke Gemini `gemini-2.0-flash` without rate limiting, and non-OK upstream responses forward `await geminiRes.text()` verbatim. Must not enable `GEMINI_API_KEY` in untrusted environments without adding auth/rate-limiting/error sanitization. |
+| `POST /api/sentra-assist` | n/a | n/a | n/a | Disabled: returns `503` and calls nothing. Enabling it again requires sign-in, a per-account limit, a daily budget and input validation. |
 | `POST /api/melinda/chat` | None | None | Checks truthy `message` | Static in-memory doctor schedule match only; no external calls |
 | `POST /api/melinda/ocr` | None | None | Destructures `imageUrl` | Returns synthetic demo payload; calls `console.log(\`[Melinda API] Memproses KTP: ${imageUrl}\`)` — do not supply real user URLs/PII |
 
