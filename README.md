@@ -157,7 +157,7 @@ flowchart TB
   KNOW["KNOWLEDGE & STORY\n/story | /insights | /sentrapedia | /ekosistem | /sentrawiki"]
   LEGAL["LEGAL & SEO\n/privacy | /terms | /sitemap.xml | /robots.txt | /llms.txt"]
   DATA["TYPED STATIC MODULES\napp/insights/data.ts | components/*/data.ts"]
-  APIS["APP/API HANDLERS\n/api/medical-knowledge (503)\n/api/sentra-assist (Edge)\n/api/melinda/chat & ocr"]
+  APIS["APP/API HANDLERS\n/api/medical-knowledge (503)\n/api/sentra-assist (503)\n/api/melinda/chat & ocr"]
   REWRITE["PROXY REWRITES\n/asisten-medis/* & /dashboard/*"]
   EXT["EXTERNAL ORIGINS\nGemini API | Assistverse | Dashboard | Medium"]
 
@@ -169,7 +169,7 @@ flowchart TB
   ROUTER --> REWRITE
   DATA --> LANDING
   DATA --> KNOW
-  APIS -. optional GEMINI_API_KEY .-> EXT
+  APIS -. none since 2026-12-30 .-> EXT
   REWRITE -. env-gated upstream .-> EXT
 
   classDef authority fill:#0D1117,stroke:#F59E0B,color:#ffffff,stroke-width:2px;
@@ -239,7 +239,7 @@ flowchart TB
 | Sentrapedia 144-disease search & filter (`/sentrapedia`) | `IMPLEMENTED` | [app/sentrapedia/page.tsx](./app/sentrapedia/page.tsx), [components/sentrapedia/diseases-data.ts](./components/sentrapedia/diseases-data.ts) | Open API modal snippet `/api/agent-query` is illustrative only |
 | Ekosistem & SentraWiki hubs (`/ekosistem`, `/sentrawiki`) | `IMPLEMENTED` | [app/ekosistem/page.tsx](./app/ekosistem/page.tsx), [app/sentrawiki/page.tsx](./app/sentrawiki/page.tsx) | Static curated product & architecture reference |
 | Proxy rewrites (`/asisten-medis/*`, `/dashboard/*`) | `CONFIGURED` | [next.config.mjs](./next.config.mjs) | Env-gated; WebSockets not handled by Next.js rewrites |
-| Edge AI chat proxy (`POST /api/sentra-assist`) | `IMPLEMENTED` | [app/api/sentra-assist/route.ts](./app/api/sentra-assist/route.ts) | Requires `GEMINI_API_KEY`; lacks auth & rate limiting; unused by UI |
+| Sentra Assist endpoint (`POST /api/sentra-assist`) | `DISABLED` | [app/api/sentra-assist/route.ts](./app/api/sentra-assist/route.ts) | Returns `503`; calls no AI model; unused by UI |
 | Medical knowledge endpoint (`POST /api/medical-knowledge`) | `DISABLED` | [app/api/medical-knowledge/route.ts](./app/api/medical-knowledge/route.ts) | Intentionally returns `503` during Google exit |
 | Melinda demo APIs (`/api/melinda/chat`, `/api/melinda/ocr`) | `EXPERIMENTAL` | [app/api/melinda/chat/route.ts](./app/api/melinda/chat/route.ts), [app/api/melinda/ocr/route.ts](./app/api/melinda/ocr/route.ts) | Hardcoded schedules & mock KTP JSON; unused by UI |
 | Live production hosting & E2E browser run | `UNVERIFIED` | [docs/engineering/VERIFICATION.md](./docs/engineering/VERIFICATION.md) | `test:e2e` and live `sentrahai.com` checks marked `NOT RUN` |
@@ -318,7 +318,7 @@ flowchart TB
 ```text
 sentrahai/
 ├── app/                         App Router pages, layouts, metadata, SEO, and 4 API handlers
-│   ├── api/                     medical-knowledge (503 + test), sentra-assist, melinda/{chat,ocr}
+│   ├── api/                     medical-knowledge and sentra-assist (503 + test), melinda/{chat,ocr}
 │   ├── ekosistem/               Modular product catalog route (/ekosistem)
 │   ├── insights/                Article index + [slug] redirect to Medium (5 essays)
 │   ├── sentrapedia/             144-topic primary-care reference route
@@ -396,7 +396,7 @@ node scripts/pnpm.mjs install --frozen-lockfile
 
 | Variable | Required | Scope | Safe description |
 |---|---:|---|---|
-| `GEMINI_API_KEY` | No | Server-only (Edge) | Enables `POST /api/sentra-assist`; returns `500` when unset |
+| `GEMINI_API_KEY` | No | Not read | No route uses it since 2026-12-30; leave it unset |
 | `SENTRA_DASHBOARD_URL` | No | Server-only (`next.config.mjs`) | Upstream origin for `/dashboard/*` rewrites; skipped when unset |
 | `SENTRA_ASSISTVERSE_URL` | No | Server-only (`next.config.mjs`) | Overrides default Assistverse origin for `/asisten-medis/*` |
 | `NEXT_PUBLIC_PILOT_LOGIN_URL` | No | Client-exposed | Optional Hero CTA link; validated against allowlisted HTTPS hosts |
@@ -499,7 +499,7 @@ No expansion without one solved problem first.
 </tr>
 <tr>
 <td><small><b>What can fail?</b></small></td>
-<td><small>Unconfigured <code>GEMINI_API_KEY</code> (500 on <code>/api/sentra-assist</code>), intentionally disabled <code>/api/medical-knowledge</code> (503), unimplemented <code>/api/agent-query</code> snippet, and upstream proxy outages.</small></td>
+<td><small>Intentionally disabled <code>/api/sentra-assist</code> and <code>/api/medical-knowledge</code> (503), unimplemented <code>/api/agent-query</code> snippet, and upstream proxy outages.</small></td>
 </tr>
 <tr>
 <td><small><b>How is it verified?</b></small></td>
@@ -552,7 +552,7 @@ Sentraverse is developed within the Sentra Artificial Intelligence engineering e
 <td width="50%" valign="top">
 
 <small><b><code>AUTHENTICATION / AUTHORIZATION</code></b></small><br />
-<small>No user authentication or session layer in Sentraverse. Note: <code>POST /api/sentra-assist</code> lacks auth and rate-limiting if <code>GEMINI_API_KEY</code> is enabled.</small>
+<small>No user authentication or session layer in Sentraverse. Note: <code>POST /api/sentra-assist</code> is disabled (<code>503</code>).</small>
 
 </td>
 <td width="50%" valign="top">

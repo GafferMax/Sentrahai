@@ -8,6 +8,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Changed (2026-12-30)
+
+- **`POST /api/sentra-assist` disabled**: No page used it; it now returns `503 DISABLED` and calls no AI model.
+
 ### Added — Sentra Research Repository (2026-12-24)
 
 - **Research Directory & Publication Pages (`/research`, `/research/[slug]`)**: Implemented server-rendered, open-access scholarly repository using the Sentra Design System for 3 verified Zenodo publications by Ferdi Iskandar (ORCID `0009-0003-3788-1307`): `10.5281/zenodo.20646120` (Working paper), `10.5281/zenodo.20604965` (Preprint), and `10.5281/zenodo.20589509` (Preprint).

@@ -43,10 +43,10 @@
 
 - **Expected behavior**: [app/api/medical-knowledge/route.ts](../../app/api/medical-knowledge/route.ts) intentionally returns `503` with `status: 'DISABLED'` during Google exit. Do not treat this as an outage.
 
-### `POST /api/sentra-assist` returns HTTP `500` (`API key not configured`)
+### `POST /api/sentra-assist` returns HTTP `503` (`DISABLED`)
 
-- **Cause**: `GEMINI_API_KEY` is not set in the runtime environment.
-- **Fix**: Supply `GEMINI_API_KEY` only in a trusted environment after ensuring rate-limiting/access controls are in place (see [SECURITY.md](../security/SECURITY.md)).
+- **Cause**: The endpoint is switched off on purpose since 2026-12-30.
+- **Fix**: None needed; no page uses it. See [SECURITY.md](../security/SECURITY.md).
 
 ### `/api/agent-query` returns HTTP `404`
 

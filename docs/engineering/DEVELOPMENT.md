@@ -46,7 +46,7 @@ No environment variables are required to build or run the public marketing pages
 
 | Variable | Required | Scope | Default / Fallback | Read In |
 |---|---|---|---|---|
-| `GEMINI_API_KEY` | No (required only for `POST /api/sentra-assist`) | Server-only (Edge) | Returns `500` if unset | [app/api/sentra-assist/route.ts](../../app/api/sentra-assist/route.ts) |
+| `GEMINI_API_KEY` | No | Not read | No route uses it since 2026-12-30 | [app/api/sentra-assist/route.ts](../../app/api/sentra-assist/route.ts) |
 | `SENTRA_DASHBOARD_URL` | No | Server-only (`next.config.mjs`) | `/dashboard` rewrite skipped if unset | [next.config.mjs](../../next.config.mjs) |
 | `SENTRA_ASSISTVERSE_URL` | No | Server-only (`next.config.mjs`) | `https://site-assist-seven.vercel.app` | [next.config.mjs](../../next.config.mjs) |
 | `NEXT_PUBLIC_PILOT_LOGIN_URL` | No | Client-exposed | `/dashboard` (must be relative `/` or allowlisted HTTPS host) | [components/Hero.tsx](../../components/Hero.tsx), [lib/design-governance.ts](../../lib/design-governance.ts) |

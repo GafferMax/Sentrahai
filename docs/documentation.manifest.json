@@ -32,7 +32,7 @@
       "state": "documented",
       "document": "docs/security/SECURITY.md",
       "evidence": ["next.config.mjs", "lib/design-governance.ts", "app/api/sentra-assist/route.ts", "scripts/deploy-dry-run.mjs"],
-      "rationale": "Documented zero-PHI posture, OWASP CSP/HSTS headers, allowlisted pilot URL validation, /api/sentra-assist auth/rate-limit risks, and secret scanning."
+      "rationale": "Documented zero-PHI posture, OWASP CSP/HSTS headers, allowlisted pilot URL validation, the disabled /api/sentra-assist route, and secret scanning."
     },
     "operations": {
       "state": "documented",
@@ -148,7 +148,7 @@
       "state": "documented",
       "document": "docs/security/SECURITY.md",
       "evidence": ["next.config.mjs", "lib/design-governance.ts", "app/api/sentra-assist/route.ts", ".github/workflows/security.yml"],
-      "rationale": "Details zero-PHI posture, 7 OWASP headers, CSP unsafe-inline/eval limitation, unauthenticated /api/sentra-assist risk, and vulnerability reporting."
+      "rationale": "Details zero-PHI posture, 7 OWASP headers, CSP unsafe-inline/eval limitation, the disabled /api/sentra-assist route, and vulnerability reporting."
     },
     "operations_runbook": {
       "state": "documented",
